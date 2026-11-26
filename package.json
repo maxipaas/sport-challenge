@@ -1,0 +1,10 @@
+{
+  "name": "sport-challenge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "start": "npx --yes serve@14.2.4 public -l 5173",
+    "deploy": "firebase deploy"
+  }
+}

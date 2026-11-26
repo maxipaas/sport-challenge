@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /workouts/{id} {
+      allow read: if true;
+      allow delete: if true;
+      allow update: if false;
+      allow create: if validWorkout(request.resource.data);
+    }
+
+    function validWorkout(d) {
+      return d.keys().hasOnly(['person', 'type', 'value', 'points', 'date', 'createdAt'])
+        && d.person is string && d.person.size() > 0 && d.person.size() <= 30
+        && d.type in ['gym', 'run', 'football', 'home']
+        && d.points is int && d.points >= 0 && d.points <= 50
+        && (d.value == null || d.value is number)
+        && d.date is string
+        && d.date >= '2026-10-22' && d.date <= '2026-12-16'
+        && d.createdAt == request.time;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Private: Firebase credentials, real names and project link
+public/config.js
+.firebaserc
+.firebase/
+node_modules/
+.DS_Store
