@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  gymPoints, runPoints, homePoints, calcPoints, TIERS, tierLabel, daysLeft, isChallengeOver, totals,
+  gymPoints, runPoints, homePoints, calcPoints, TIERS, tierLabel, daysLeft, totals,
+  FIRST_CHALLENGE, currentChallenge, pastChallenges, challengeStatus, workoutsOf, addDays, dayDiff, validRange,
 } from '../public/points.js';
 
 test('Gym', () => {
@@ -42,11 +43,37 @@ test('Auswahlstufen', () => {
 });
 
 test('Challenge-Zeitraum', () => {
-  assert.equal(daysLeft('2026-12-16'), 1);
-  assert.equal(daysLeft('2026-12-15'), 2);
-  assert.equal(daysLeft('2026-12-17'), 0);
-  assert.equal(isChallengeOver('2026-12-16'), false);
-  assert.equal(isChallengeOver('2026-12-17'), true);
+  const c = { start: '2026-10-22', end: '2026-12-16', cancelled: false };
+  assert.equal(daysLeft(c.end, '2026-12-16'), 1);
+  assert.equal(daysLeft(c.end, '2026-12-15'), 2);
+  assert.equal(daysLeft(c.end, '2026-12-17'), 0);
+  assert.equal(challengeStatus(c, '2026-10-21'), 'upcoming');
+  assert.equal(challengeStatus(c, '2026-10-22'), 'running');
+  assert.equal(challengeStatus(c, '2026-12-16'), 'running');
+  assert.equal(challengeStatus(c, '2026-12-17'), 'over');
+  assert.equal(challengeStatus({ ...c, cancelled: true }, '2026-11-01'), 'cancelled');
+});
+
+test('Datumshilfen', () => {
+  assert.equal(addDays('2026-12-17', 27), '2027-01-13');
+  assert.equal(addDays('2027-03-01', -1), '2027-02-28');
+  assert.equal(dayDiff('2026-12-17', '2027-01-13'), 27);
+  assert.equal(validRange('2026-12-17', '2026-12-17'), true);
+  assert.equal(validRange('2026-12-18', '2026-12-17'), false);
+  assert.equal(validRange('2026-12-17', ''), false);
+});
+
+test('Aktuelle und frühere Challenges', () => {
+  assert.equal(currentChallenge([]), FIRST_CHALLENGE);
+  assert.deepEqual(pastChallenges([]), []);
+  const a = { id: 'a', start: '2026-12-17', end: '2027-01-31', createdAt: 100 };
+  const b = { id: 'b', start: '2027-02-01', end: '2027-03-31', createdAt: null }; // gerade angelegt
+  assert.equal(currentChallenge([a]).id, 'a');
+  assert.equal(currentChallenge([a, b]).id, 'b');
+  assert.deepEqual(pastChallenges([a, b]).map((c) => c.id), ['a', 'first']);
+  const ws = [{ id: 1 }, { id: 2, challenge: 'a' }, { id: 3, challenge: 'first' }];
+  assert.deepEqual(workoutsOf(ws, 'first').map((w) => w.id), [1, 3]);
+  assert.deepEqual(workoutsOf(ws, 'a').map((w) => w.id), [2]);
 });
 
 test('Summen', () => {

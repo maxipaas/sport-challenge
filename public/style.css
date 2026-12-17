@@ -117,6 +117,21 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: 
 .me-chip.p1 { --c: var(--p1); }
 body.demo .me-chip { top: 62px; }
 
+.edit-chip {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.edit-chip:active { color: var(--text); }
+body.demo .edit-chip { top: 62px; }
+
 .link { color: var(--muted); text-decoration: underline; font-size: 14px; padding: 6px 0; }
 
 /* Punktestand */
@@ -150,6 +165,7 @@ body.demo .me-chip { top: 62px; }
 }
 .status strong { font-variant-numeric: tabular-nums; }
 .status.done { justify-content: center; font-weight: 700; font-size: 18px; text-align: center; }
+.status.done.muted { color: var(--muted); font-size: 16px; }
 
 /* Verlauf */
 .list { background: var(--card); border-radius: var(--radius); overflow: hidden; }
@@ -163,6 +179,7 @@ body.demo .me-chip { top: 62px; }
 .item .who-tag.p0 { color: var(--p0); }
 .item .who-tag.p1 { color: var(--p1); }
 .item .p { font-weight: 800; font-variant-numeric: tabular-nums; }
+.item .p.result { font-weight: 700; font-size: 14px; white-space: nowrap; }
 .item .del { color: var(--danger); font-size: 13px; padding: 8px 0 8px 8px; }
 .empty { color: var(--muted); padding: 20px 16px; text-align: center; }
 
@@ -246,6 +263,31 @@ body.demo .me-chip { top: 62px; }
   margin: 20px 0 0;
 }
 .preview small { display: block; font-size: 14px; color: var(--muted); font-weight: 400; margin-top: 4px; }
+
+/* Challenge anlegen / bearbeiten */
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+.chip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip[aria-pressed="true"] { background: var(--text); color: var(--accent-text); border-color: var(--text); }
+.hint { color: var(--muted); font-size: 14px; margin: 12px 4px 0; text-align: center; min-height: 1.4em; }
+.hint.bad { color: var(--danger); }
+.danger {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border-radius: 16px;
+  border: 1.5px solid var(--danger);
+  color: var(--danger);
+  font-weight: 700;
+}
+.danger:active { background: rgba(255, 107, 94, 0.12); }
 
 .back { color: var(--muted); padding: 8px 0; font-size: 16px; }
 

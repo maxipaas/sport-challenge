@@ -1,6 +1,6 @@
 // App-Shell offline verfügbar machen. Erst Netz, bei Fehler Cache –
 // so kommen Updates sofort an und die App startet trotzdem ohne Internet.
-const CACHE = 'challenge-v6';
+const CACHE = 'challenge-v7';
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'points.js', 'store.js', 'config.js',
   'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png',

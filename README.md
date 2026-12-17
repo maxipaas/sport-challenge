@@ -43,6 +43,7 @@ The requirements were simple:
 - 🔄 **Real-time sync** between devices via Firestore snapshots
 - 📜 **History** of all workouts. You can delete your own entries (for typos).
 - 🏆 **End of challenge**: logging locks after the end date and the winner is announced
+- 🗓️ **Flexible challenges**: start a new challenge with a custom date range when one ends, change the dates while it runs, or cancel it. Past challenges stay listed with their final score.
 - 📱 **Installable PWA** with app icon, standalone mode, safe-area support and offline app shell
 - 🌙 **Dark UI** with a raccoon mascot that jogs on the scoreboard and lifts weights on the logging screen
 
@@ -63,7 +64,7 @@ A distance between two tiers counts as the lower tier. The rules live in one pur
 | --- | --- | --- |
 | Frontend | Vanilla JavaScript (ES modules), HTML, CSS | No build step and no framework for a few screens. Small enough to read in one sitting. |
 | Data | Cloud Firestore | Real-time listeners keep both phones in sync, and offline persistence is built in |
-| Security | Firestore Security Rules | Validates every write (schema, allowed workout types, point range, challenge dates) and forbids edits |
+| Security | Firestore Security Rules | Validates every write (schema, allowed workout types, point range) and only accepts workouts inside the date range of an existing, active challenge |
 | Hosting | Firebase Hosting | Free, HTTPS, one-command deploys |
 | App shell | Web App Manifest + Service Worker | Home-screen install on iOS and network-first caching, so updates arrive at once and the app still opens offline |
 | Tests | `node:test` | Zero-dependency unit tests for the points logic |
